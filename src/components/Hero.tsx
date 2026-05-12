@@ -1,6 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+
+const FloatingShape = dynamic(() => import("@/components/FloatingShape"), { ssr: false });
+const Particles = dynamic(() => import("@/components/Particles"), { ssr: false });
 
 export default function Hero() {
   return (
@@ -8,6 +12,8 @@ export default function Hero() {
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+        <FloatingShape />
+        <Particles />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-24">

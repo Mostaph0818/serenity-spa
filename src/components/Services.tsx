@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Sparkles, Leaf, Heart, Droplets, Flame, Moon } from "lucide-react";
+import CardTilt from "@/components/CardTilt";
 
 const services = [
   {
@@ -86,21 +87,24 @@ export default function Services() {
             <motion.div
               key={service.title}
               variants={item}
-              whileHover={{ y: -4 }}
-              className="group bg-bg rounded-2xl p-8 shadow-soft hover:shadow-soft-lg transition-all duration-300 cursor-default"
+              className="group"
             >
-              <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary/30 transition-colors duration-300">
-                <service.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-heading text-xl font-semibold text-text mb-1">
-                {service.title}
-              </h3>
-              <p className="font-body text-xs font-semibold text-cta uppercase tracking-wider mb-3">
-                {service.subtitle}
-              </p>
-              <p className="font-body text-sm text-text-muted leading-relaxed">
-                {service.description}
-              </p>
+              <CardTilt>
+                <div className="bg-bg rounded-2xl p-8 shadow-soft hover:shadow-soft-lg transition-all duration-300 cursor-default">
+                  <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary/30 transition-colors duration-300">
+                    <service.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-heading text-xl font-semibold text-text mb-1">
+                    {service.title}
+                  </h3>
+                  <p className="font-body text-xs font-semibold text-cta uppercase tracking-wider mb-3">
+                    {service.subtitle}
+                  </p>
+                  <p className="font-body text-sm text-text-muted leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </CardTilt>
             </motion.div>
           ))}
         </motion.div>
