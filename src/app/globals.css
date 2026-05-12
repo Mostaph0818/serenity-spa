@@ -14,23 +14,23 @@
   --color-white: #FFFFFF;
   --font-heading: "Cormorant Garamond", serif;
   --font-body: "Montserrat", sans-serif;
-  --shadow-soft: 0 4px 24px rgba(45, 52, 54, 0.06);
-  --shadow-soft-lg: 0 8px 40px rgba(45, 52, 54, 0.08);
-  --shadow-soft-xl: 0 16px 56px rgba(45, 52, 54, 0.1);
 }
 
-@layer base {
-  body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-body);
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF5F5;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

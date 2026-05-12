@@ -7,6 +7,7 @@ import * as THREE from "three";
 function ParticleField() {
   const count = 100;
   const meshRef = useRef<THREE.Points>(null);
+  const timeRef = useRef(0);
 
   const geometry = useMemo(() => {
     const geo = new THREE.BufferGeometry();
@@ -20,12 +21,13 @@ function ParticleField() {
     return geo;
   }, []);
 
-  useFrame(({ clock }) => {
+  useFrame((_state, delta) => {
+    timeRef.current += delta;
     if (meshRef.current) {
       const positions = meshRef.current.geometry.attributes.position.array as Float32Array;
       for (let i = 0; i < count; i++) {
-        positions[i * 3 + 1] += Math.sin(clock.elapsedTime * 0.3 + i) * 0.001;
-        positions[i * 3] += Math.cos(clock.elapsedTime * 0.2 + i * 0.5) * 0.001;
+        positions[i * 3 + 1] += Math.sin(timeRef.current * 0.3 + i) * 0.001;
+        positions[i * 3] += Math.cos(timeRef.current * 0.2 + i * 0.5) * 0.001;
       }
       meshRef.current.geometry.attributes.position.needsUpdate = true;
     }
